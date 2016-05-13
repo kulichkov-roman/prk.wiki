@@ -1,1 +1,1 @@
-![](http://www.kulichkov.pro/include/dev_logo_210_35.png)
+![](http://kulichkov.pro/logotype/dev_logo.png)
