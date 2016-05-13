@@ -1,1 +1,1 @@
-test
+![](http://www.kulichkov.pro/include/dev_logo_210_35.png)
