@@ -1,7 +1,9 @@
 1. В init.php 
-<pre>AddEventHandler('main', 'OnEpilog', array('LastModifierHandler', 'CheckIfModifiedSince'));</pre>
+````````````
+AddEventHandler('main', 'OnEpilog', array('LastModifierHandler', 'CheckIfModifiedSince'));
+````````````
 2. В /local/php_interface/classes/Handler/ создаём файл LastModifierHandler.php в нем пишем
-<pre>
+````````````
 /**
  * Class LastModifierHandler
  */
@@ -30,9 +32,9 @@ class LastModifierHandler
         }
     }
 }
-</pre>
+````````````
 3. В /local/php_interface/classes/Helper/ создаём файл LastModifierHelper.php в нем пишим
-<pre>
+````````````
 <?
 // KSK нужно заменить на нужный
 namespace KSK\Helper;
@@ -86,9 +88,9 @@ class LastModifierHelper
     }
 }
 ?>
-</pre>
+````````````
 4. В карточка товара, новости или др. в result_modifier.php пишем
-<pre>
+````````````
 /*
  * Передать TIMESTAMP_X в кеш для установки в LastModifier
  * */
@@ -97,13 +99,13 @@ if (is_object($cp))
 {
     $cp->SetResultCacheKeys(array('TIMESTAMP_X'));
 }
-</pre>
+````````````
 5. В карточке товара, новости или др. в component_epilog.php пишем
-<pre>
+````````````
 $CLastModifierHelper = KSK\Helper\LastModifierHelper::getInstance();
 
 /*
  * Передать TIMESTAMP_X в кеш для установки в LastModifier
  * */
 $CLastModifierHelper->setLastModifier(MakeTimeStamp($arResult['TIMESTAMP_X']));
-</pre>
+````````````
