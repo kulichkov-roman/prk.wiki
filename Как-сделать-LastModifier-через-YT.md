@@ -1,8 +1,8 @@
-1. В init.php 
++ В init.php 
 ````````````
 AddEventHandler('main', 'OnEpilog', array('LastModifierHandler', 'CheckIfModifiedSince'));
 ````````````
-2. В /local/php_interface/classes/Handler/ создаём файл LastModifierHandler.php в нем пишем
++ В /local/php_interface/classes/Handler/ создаём файл LastModifierHandler.php в нем пишем
 ````````````
 /**
  * Class LastModifierHandler
@@ -33,7 +33,7 @@ class LastModifierHandler
     }
 }
 ````````````
-3. В /local/php_interface/classes/Helper/ создаём файл LastModifierHelper.php в нем пишим
++ В /local/php_interface/classes/Helper/ создаём файл LastModifierHelper.php в нем пишим
 ````````````
 <?
 // KSK нужно заменить на нужный
@@ -89,7 +89,7 @@ class LastModifierHelper
 }
 ?>
 ````````````
-4. В карточка товара, новости или др. в result_modifier.php пишем
++ В карточка товара, новости или др. в result_modifier.php пишем
 ````````````
 /*
  * Передать TIMESTAMP_X в кеш для установки в LastModifier
@@ -100,7 +100,7 @@ if (is_object($cp))
     $cp->SetResultCacheKeys(array('TIMESTAMP_X'));
 }
 ````````````
-5. В карточке товара, новости или др. в component_epilog.php пишем
++ В карточке товара, новости или др. в component_epilog.php пишем
 ````````````
 $CLastModifierHelper = KSK\Helper\LastModifierHelper::getInstance();
 
